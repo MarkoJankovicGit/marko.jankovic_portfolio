@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marko Janković · Product Portfolio</title>
+<meta name="description" content="Product portfolio: six AI-native products built end-to-end, from problem and product decisions through AI architecture to shipped code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ink: #2f3038;
+    --body: #3f454d;
+    --muted: #6a7078;
+    --blue: #3a41c2;
+    --blue-dark: #2e34a3;
+    --lav: #edf0fa;
+    --chip: #e2e6fa;
+    --line: #e3e7ee;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Open Sans", "Segoe UI", Arial, sans-serif; color: var(--body); background: #fff; line-height: 1.62; }
+  a { color: var(--blue); text-decoration: none; }
+  h1, h2, h3, h4 { font-family: "Montserrat", "Segoe UI", sans-serif; color: var(--ink); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- sticky nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 56px; }
+  .nav-name { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink); }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; font-weight: 600; }
+  .nav-links a { color: var(--muted); letter-spacing: .4px; }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* ---------- hero ---------- */
+  .hero { background: var(--lav); border-bottom: 1px solid var(--line); }
+  .hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 48px; padding: 60px 0 54px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 800; letter-spacing: 5px; text-transform: uppercase; line-height: 1.15; }
+  .hero .tagline { font-family: "Montserrat", sans-serif; font-size: clamp(12.5px, 1.7vw, 15px); font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: #4a505b; margin-top: 14px; }
+  .hero p.pitch { max-width: 620px; margin-top: 18px; font-size: 16.5px; }
+  .hero p.pitch b { color: var(--ink); }
+  .hero .loc { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .hero-cta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; font-family: "Montserrat", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; padding: 12px 22px; border-radius: 6px; border: 2px solid var(--blue); transition: all .15s ease; }
+  .btn-solid { background: var(--blue); color: #fff; }
+  .btn-solid:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+  .btn-ghost { color: var(--blue); background: transparent; }
+  .btn-ghost:hover { background: var(--chip); }
+  .hero-photo { flex: 0 0 auto; width: 200px; height: 200px; border-radius: 50%; padding: 5px; background: linear-gradient(135deg, var(--blue), #7c88e8); }
+  .hero-photo img { width: 100%; height: 100%; border-radius: 50%; display: block; background: #fff; }
+
+  section { padding: 54px 0 6px; }
+  .sec-title { font-family: "Montserrat", sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--blue); display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* ---------- approach ---------- */
+  .approach { background: var(--lav); border-left: 4px solid var(--blue); border-radius: 0 8px 8px 0; padding: 26px 30px; }
+  .approach h3 { font-size: 13px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+  .approach p { font-size: 16px; max-width: 920px; }
+  .approach b { color: var(--ink); }
+
+  /* ---------- how I work ---------- */
+  .skills { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 30px; }
+  .skill { font-family: "Montserrat", sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .8px; color: var(--blue); background: var(--chip); border-radius: 5px; padding: 7px 13px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 16px; }
+  .step { border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 10px; padding: 17px 17px 19px; }
+  .step .num { font-family: "Montserrat", sans-serif; font-size: 12px; font-weight: 800; color: var(--blue); display: block; margin-bottom: 6px; }
+  .step h3 { font-size: 12.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 7px; }
+  .step p { font-size: 13.5px; }
+
+  /* ---------- product index ---------- */
+  .index-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .idx { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: block; transition: box-shadow .18s ease, transform .18s ease; }
+  .idx:hover { box-shadow: 0 8px 24px rgba(47,48,56,.12); transform: translateY(-2px); }
+  .idx .shot { aspect-ratio: 16/10; background: #10131c; overflow: hidden; }
+  .idx .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .idx .meta { padding: 13px 15px 15px; }
+  .idx .n { font-family: "Montserrat", sans-serif; font-size: 14.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink); }
+  .idx .t { font-size: 12.8px; color: var(--muted); margin-top: 3px; }
+
+  /* ---------- case studies ---------- */
+  .case { border-top: 1px solid var(--line); padding-top: 40px; margin-top: 46px; scroll-margin-top: 70px; }
+  .case:first-of-type { border-top: none; margin-top: 8px; padding-top: 8px; }
+  .case-num { font-family: "Montserrat", sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); }
+  .case h2 { font-size: clamp(26px, 3.6vw, 34px); font-weight: 800; letter-spacing: 1.5px; margin-top: 8px; }
+  .case .case-tag { font-size: 16px; color: var(--muted); margin-top: 5px; }
+  .case-cols { display: grid; grid-template-columns: 400px 1fr; gap: 40px; margin-top: 26px; align-items: start; }
+  .case-aside { position: sticky; top: 74px; }
+  .case-shot { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #10131c; }
+  .case-shot img { width: 100%; display: block; }
+  .case-chips { margin-top: 14px; }
+  .chip { display: inline-block; font-family: "Montserrat", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--blue); background: var(--chip); border-radius: 4px; padding: 4px 10px; margin: 0 6px 6px 0; }
+  .case-stack { font-size: 12.5px; color: var(--muted); margin-top: 10px; letter-spacing: .2px; }
+  .case-visit { display: inline-block; margin-top: 16px; font-family: "Montserrat", sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 1px; color: #fff; background: var(--blue); border-radius: 6px; padding: 11px 18px; }
+  .case-visit:hover { background: var(--blue-dark); }
+
+  .block { margin-bottom: 22px; }
+  .block:last-child { margin-bottom: 0; }
+  .block h4 { font-size: 11.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); margin-bottom: 7px; }
+  .block p { font-size: 15px; }
+  .block ul { list-style: none; }
+  .block li { font-size: 15px; padding-left: 20px; position: relative; margin-bottom: 5px; }
+  .block li::before { content: ""; position: absolute; left: 4px; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
+  .block b { color: var(--ink); }
+  .impact { background: var(--lav); border-radius: 10px; padding: 18px 22px 20px; }
+  .impact h4 { color: var(--blue); }
+
+  /* ---------- footer ---------- */
+  footer { margin-top: 70px; background: var(--ink); color: #c9cdd4; padding: 52px 0 44px; }
+  footer h2 { color: #fff; font-size: 25px; letter-spacing: 2px; margin-bottom: 10px; }
+  footer p { max-width: 660px; font-size: 15px; }
+  .f-links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; }
+  .f-links a { color: #aab3f0; font-weight: 600; }
+  .f-note { margin-top: 30px; font-size: 12.5px; color: #8a919c; }
+
+  @media (max-width: 900px) {
+    .case-cols { grid-template-columns: 1fr; gap: 26px; }
+    .case-aside { position: static; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 760px) {
+    .hero-inner { flex-direction: column-reverse; align-items: flex-start; padding: 40px 0 38px; }
+    .hero-photo { width: 132px; height: 132px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="nav-name">Marko Janković</div>
+    <div class="nav-links">
+      <a href="#devquest">DevQuest</a>
+      <a href="#edugen">EduGen</a>
+      <a href="#astera">Astera</a>
+      <a href="#dialoguelab">DialogueLab</a>
+      <a href="#influencegen">InfluenceGen</a>
+      <a href="#nabavkoni">Nabavkoni</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <h1>Marko<br>Janković</h1>
+      <div class="tagline">Senior Product Manager · AI Product Builder &amp; Educator</div>
+      <p class="pitch">I design, build, and ship <b>AI-native products end-to-end</b>: product strategy, specs, AI architecture, and the code itself, working daily with Claude Code and Cursor. Six shipped products below, three of them learning platforms.</p>
+      <div class="loc">Belgrade, Serbia (Europe) · Remote · 3DM Solutions LLC</div>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#products">See the Products</a>
+        <a class="btn btn-ghost" href="mailto:jankovicmarko0509@gmail.com">Email Me</a>
+      </div>
+    </div>
+    <div class="hero-photo"><img src="img/marko.png" alt="Marko Janković"></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="approach">
+      <h3>How I Build Learning Products</h3>
+      <p>I treat education as a <b>retention problem</b>, not a content problem. My 500K+ community is my live market lab: I test hooks, formats, and pacing on audiences raised on short-form feeds, and read the analytics (watch-through, saves, return visits) to learn what actually holds attention. That research shaped DevQuest's retention mechanics: micro-sessions, streaks, and leagues built for attention spans measured in minutes. The same playbook now powers an <b>AI online-learning pilot with a university faculty</b>, turning a traditional curriculum into adaptive, game-like learning.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-title">How I Work</div>
+    <div class="skills">
+      <span class="skill">Product Discovery</span>
+      <span class="skill">Product Strategy</span>
+      <span class="skill">User Interviews</span>
+      <span class="skill">AI Product Design</span>
+      <span class="skill">Roadmapping</span>
+      <span class="skill">Prioritization</span>
+      <span class="skill">PRDs &amp; Specs</span>
+      <span class="skill">AI Architecture</span>
+      <span class="skill">Prompt Engineering</span>
+      <span class="skill">Claude Code</span>
+      <span class="skill">Cursor</span>
+      <span class="skill">Retention &amp; Funnel Design</span>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">01</span><h3>Discovery</h3><p>User conversations, problem framing, and fast validation of what's worth building.</p></div>
+      <div class="step"><span class="num">02</span><h3>Strategy &amp; Specs</h3><p>Product decisions, scope, and clear specifications engineering can build from.</p></div>
+      <div class="step"><span class="num">03</span><h3>AI Architecture</h3><p>LLM orchestration, prompt systems, and AI agents designed for reliability and cost.</p></div>
+      <div class="step"><span class="num">04</span><h3>Build</h3><p>AI-assisted development with Claude Code and Cursor to move from spec to shipping product fast.</p></div>
+      <div class="step"><span class="num">05</span><h3>Launch &amp; Iterate</h3><p>Ship, learn from real usage, and iterate continuously on UX and impact.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="sec-title">Selected Products</div>
+    <div class="index-grid">
+      <a class="idx" href="#devquest"><div class="shot"><img src="img/devquest.png" alt="DevQuest"></div><div class="meta"><div class="n">DevQuest</div><div class="t">Gamified learning for engineers</div></div></a>
+      <a class="idx" href="#edugen"><div class="shot"><img src="img/edugen.png" alt="EduGen"></div><div class="meta"><div class="n">EduGen</div><div class="t">AI microlearning for enterprises</div></div></a>
+      <a class="idx" href="#astera"><div class="shot"><img src="img/astera.png" alt="Astera"></div><div class="meta"><div class="n">Astera</div><div class="t">Institutional learning platform</div></div></a>
+      <a class="idx" href="#dialoguelab"><div class="shot"><img src="img/dialoguelab.png" alt="DialogueLab"></div><div class="meta"><div class="n">DialogueLab</div><div class="t">AI dialogue &amp; video scripting</div></div></a>
+      <a class="idx" href="#influencegen"><div class="shot"><img src="img/influencegen.png" alt="InfluenceGen"></div><div class="meta"><div class="n">InfluenceGen</div><div class="t">AI content strategy engine</div></div></a>
+      <a class="idx" href="#nabavkoni"><div class="shot"><img src="img/nabavkoni.png" alt="Nabavkoni"></div><div class="meta"><div class="n">Nabavkoni</div><div class="t">Digital procurement platform</div></div></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+
+    <!-- ============ 01 DEVQUEST ============ -->
+    <article class="case" id="devquest">
+      <div class="case-num">Product 01</div>
+      <h2>DevQuest</h2>
+      <div class="case-tag">Gamified learning platform for engineering skills</div>
+      <div class="case-cols">
+        <div class="case-aside">
+          <div class="case-shot"><img src="img/devquest.png" alt="DevQuest: skill tree, daily missions, leagues"></div>
+          <div class="case-chips"><span class="chip">B2C</span><span class="chip">Learning</span><span class="chip">Retention</span></div>
+          <div class="case-stack">Next.js · Supabase · Vercel · TypeScript · built with Claude Code &amp; Cursor</div>
+          <a class="case-visit" href="https://www.memoized.dev/home">Visit memoized.dev</a>
+        </div>
+        <div>
+          <div class="block">
+            <h4>Problem it solves</h4>
+            <p>Developers learn across scattered tutorials, docs, and courses, and most of it doesn't stick. The failure is not access to content, it is that nothing brings you back tomorrow. Learning platforms optimize for completion; almost none optimize for the return visit.</p>
+          </div>
+          <div class="block">
+            <h4>My role</h4>
+            <p>Everything. Product direction, retention model, specs, UX, and the code. Designed and built end-to-end as a solo product, then put it in front of real users through my own community channels.</p>
+          </div>
+          <div class="block">
+            <h4>Key product decisions</h4>
+            <ul>
+              <li><b>Progression as the core primitive</b>, not courses: an RPG skill tree where each node is a small, finishable unit.</li>
+              <li><b>Micro-sessions over long lessons</b>, sized for attention spans shaped by short-form feeds.</li>
+              <li><b>Streaks, lives, and daily missions</b> to create a reason to return, and a cost to breaking the habit.</li>
+              <li><b>Competitive leagues</b> to add social pull once individual motivation fades.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>How I used Claude Code / Cursor / AI</h4>
+            <p>Built the entire application with Claude Code and Cursor, moving from spec to working product in days rather than months. AI handled implementation velocity while I kept product judgment on scope, mechanics, and what to cut. AI also generates and structures the quest content itself against a fixed schema, so lessons stay consistent in format and difficulty.</p>
+          </div>
+          <div class="block">
+            <h4>Biggest challenge</h4>
+            <p>Gamification is easy to add and easy to get wrong: mechanics that feel manipulative burn trust with a developer audience that has zero tolerance for it. The fix was tying every mechanic to genuine learning progress, so XP and streaks track mastery rather than time spent in the app.</p>
+          </div>
+          <div class="block impact">
+            <h4>Key impact</h4>
+            <ul>
+              <li><b>100+</b> users in the first month, acquired entirely through my own channels.</li>
+              <li><b>~50</b> weekly actives sustained after launch, the core cohort I iterate against.</li>
+              <li><b>B2B pilot with a university faculty</b> now underway, adapting the platform to a traditional curriculum.</li>
+              <li>Built, launched, and iterated solo, from zero to live product.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ 02 EDUGEN ============ -->
+    <article class="case" id="edugen">
+      <div class="case-num">Product 02</div>
+      <h2>EduGen</h2>
+      <div class="case-tag">AI microlearning &amp; enterprise education platform</div>
+      <div class="case-cols">
+        <div class="case-aside">
+          <div class="case-shot"><img src="img/edugen.png" alt="EduGen microlearning feed"></div>
+          <div class="case-chips"><span class="chip">B2B</span><span class="chip">Learning</span><span class="chip">AI-Native</span></div>
+          <div class="case-stack">Next.js · TypeScript · Claude · AI agents · Moodle integration</div>
+          <a class="case-visit" href="https://edu-gen-blond.vercel.app/">Visit EduGen</a>
+        </div>
+        <div>
+          <div class="block">
+            <h4>Problem it solves</h4>
+            <p>Enterprises sit on dense internal material (policies, manuals, product documentation) that nobody reads. Turning it into digestible, trackable learning is slow manual work, and off-the-shelf LMS tools manage courses but don't generate the content itself.</p>
+          </div>
+          <div class="block">
+            <h4>My role</h4>
+            <p>Led the product from zero to one: defined the learning model, scoped the content-generation features, shaped the AI architecture, and drove build and launch with engineering.</p>
+          </div>
+          <div class="block">
+            <h4>Key product decisions</h4>
+            <ul>
+              <li><b>Grounded generation constrained to source material</b>, never free-form invention, because enterprise training cannot tolerate hallucination.</li>
+              <li><b>The microlearning unit as the core content primitive</b>, so everything generated is consistently sized and trackable.</li>
+              <li><b>Reviewable, structured output</b> so a subject-matter expert can approve or correct before anything reaches learners.</li>
+              <li><b>Moodle integration</b> to slot into the LMS stack enterprises already run, instead of asking them to replace it.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>How I used Claude Code / Cursor / AI</h4>
+            <p>Designed the generation pipeline that converts source documents into structured microlearning units, and the prompt system that keeps output accurate, scoped, and consistently formatted. Used Claude Code and Cursor for rapid feature delivery, and iterated prompts against real enterprise material rather than synthetic examples.</p>
+          </div>
+          <div class="block">
+            <h4>Biggest challenge</h4>
+            <p>Making AI-generated learning content trustworthy enough for corporate training, where a wrong compliance answer is a real liability. Solved by constraining generation to the source, designing output structure so it stays inspectable, and keeping a human review step in the flow by default.</p>
+          </div>
+          <div class="block impact">
+            <h4>Key impact</h4>
+            <ul>
+              <li>Built from concept to a working platform, now <b>launching with an enterprise client for the UAE market</b>.</li>
+              <li>Designed scalable AI content-generation workflows that turn documentation into training without manual authoring.</li>
+              <li>Integrated with Moodle to fit existing enterprise learning stacks.</li>
+              <li>Owned the end-to-end product lifecycle across content and delivery.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ 03 ASTERA ============ -->
+    <article class="case" id="astera">
+      <div class="case-num">Product 03</div>
+      <h2>Astera</h2>
+      <div class="case-tag">Institutional learning platform for an adult-education school</div>
+      <div class="case-cols">
+        <div class="case-aside">
+          <div class="case-shot"><img src="img/astera.png" alt="Astera: student, instructor, and administrator roles"></div>
+          <div class="case-chips"><span class="chip">EdTech</span><span class="chip">Multi-role</span><span class="chip">LMS</span></div>
+          <div class="case-stack">Next.js · Vercel · bilingual (HR/EN) · built with Claude Code &amp; Cursor</div>
+          <a class="case-visit" href="https://astera-learning-platform.vercel.app/">Open the demo</a>
+        </div>
+        <div>
+          <div class="block">
+            <h4>Problem it solves</h4>
+            <p>A licensed adult-education institution running dozens of certification programs across very different domains (vocational training, a maritime school, short professional courses) manages lessons, question banks, exams, and enrollments across disconnected tools. Learners have no single place to see what they're enrolled in and how far along they are, and the school has no single view of who is progressing.</p>
+          </div>
+          <div class="block">
+            <h4>My role</h4>
+            <p>Designed and built the full working platform as an interactive demo: information architecture, the three role experiences, the content model, and the front end. Built to show the institution what their digital platform should be before committing to a production build.</p>
+          </div>
+          <div class="block">
+            <h4>Key product decisions</h4>
+            <ul>
+              <li><b>Three first-class roles</b>: learner, instructor, and administrator, each with a purpose-built surface rather than one dashboard with permissions bolted on.</li>
+              <li><b>Program → lesson → question → exam as the content model</b>, so every program in every category shares one structure the school can administer consistently.</li>
+              <li><b>Mastery, not completion</b>, as the learner's headline metric: progress shows how much of the material is actually retained, alongside lessons finished.</li>
+              <li><b>Continue-where-you-left-off as the default landing state</b>, with the rest of the catalog visible but locked, turning the learner dashboard into a re-entry point and a soft upsell.</li>
+              <li><b>Draft and published states per program</b>, so the school can build content privately and release when ready.</li>
+              <li><b>Bilingual from the start</b> (Croatian and English), because the maritime programs serve an international audience.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>How I used Claude Code / Cursor / AI</h4>
+            <p>Built the entire multi-role application with Claude Code and Cursor. Because AI made implementation cheap, I could design and test three complete role experiences instead of prototyping one and describing the rest, which is what makes the demo persuasive to a non-technical stakeholder.</p>
+          </div>
+          <div class="block">
+            <h4>Biggest challenge</h4>
+            <p>Serving genuinely different program types (a maritime skipper licence, a healthcare certification, a crypto course) through one content model without flattening what makes each program distinct. Solved by keeping the structure identical and letting categories and program metadata carry the difference.</p>
+          </div>
+          <div class="block impact">
+            <h4>Key impact</h4>
+            <ul>
+              <li>A fully interactive demo covering <b>three role experiences</b> end-to-end, not a static mockup.</li>
+              <li>Gave the institution a concrete product to react to, turning an abstract digitalization discussion into specific decisions.</li>
+              <li>Established a reusable pattern for institutional learning platforms: catalog, enrollment, progression, and administration.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ 04 DIALOGUELAB ============ -->
+    <article class="case" id="dialoguelab">
+      <div class="case-num">Product 04</div>
+      <h2>DialogueLab</h2>
+      <div class="case-tag">AI dialogue generation &amp; short-form video scripting</div>
+      <div class="case-cols">
+        <div class="case-aside">
+          <div class="case-shot"><img src="img/dialoguelab.png" alt="DialogueLab landing page"></div>
+          <div class="case-chips"><span class="chip">B2C</span><span class="chip">AI Video</span><span class="chip">200 MAU</span></div>
+          <div class="case-stack">Claude · prompt orchestration · LLM pipeline · Next.js · TypeScript · Vercel</div>
+          <a class="case-visit" href="https://www.dialoguelab.dev/">Visit DialogueLab</a>
+        </div>
+        <div>
+          <div class="block">
+            <h4>Problem it solves</h4>
+            <p>Creators and teams producing short-form video burn hours writing natural, on-brand dialogue by hand, and generic LLM output rarely matches a specific voice, pacing, or format. There was no purpose-built workflow that turned a rough idea into ready-to-shoot dialogue quickly.</p>
+          </div>
+          <div class="block">
+            <h4>My role</h4>
+            <p>Product owner end-to-end: discovery and positioning, product strategy, feature specs, AI architecture for the generation pipeline, engineering collaboration, launch, and iteration on real user feedback.</p>
+          </div>
+          <div class="block">
+            <h4>Key product decisions</h4>
+            <ul>
+              <li><b>Structured generation instead of free-form prompting</b>, so output is predictable enough to shoot from.</li>
+              <li><b>A multi-step AI pipeline over a single open-ended call</b>, trading one clever prompt for a chain of constrained ones.</li>
+              <li><b>A character-aware dialogue engine</b> that holds voice consistent across turns.</li>
+              <li><b>Prompt orchestration as product surface</b>, not a hidden implementation detail.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>How I used Claude Code / Cursor / AI</h4>
+            <p>Designed the prompt and orchestration layer that converts a short brief into structured, character-aware dialogue. Used Claude Code and Cursor to move from spec to a working generation pipeline fast, then iterated prompts against real creator output to control tone, length, and format.</p>
+          </div>
+          <div class="block">
+            <h4>Biggest challenge</h4>
+            <p>Keeping generated dialogue consistent in voice and pacing across turns while staying fast and cheap. Solved by breaking generation into constrained steps and tuning prompts around explicit format and character constraints instead of one open-ended call, which also cut cost per generation.</p>
+          </div>
+          <div class="block impact">
+            <h4>Key impact</h4>
+            <ul>
+              <li><b>200 monthly active users</b> on a production MVP.</li>
+              <li>Built from concept to production, owning the full product lifecycle.</li>
+              <li>Designed a scalable multi-step AI generation workflow that holds quality at low cost.</li>
+              <li>Validated with real creators and iterated on their output, not on assumptions.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ 05 INFLUENCEGEN ============ -->
+    <article class="case" id="influencegen">
+      <div class="case-num">Product 05</div>
+      <h2>InfluenceGen</h2>
+      <div class="case-tag">AI content strategy &amp; social growth platform</div>
+      <div class="case-cols">
+        <div class="case-aside">
+          <div class="case-shot"><img src="img/influencegen.png" alt="InfluenceGen landing page"></div>
+          <div class="case-chips"><span class="chip">B2B</span><span class="chip">Content Strategy</span></div>
+          <div class="case-stack">Claude · prompt orchestration · content strategy engine · Next.js · Vercel</div>
+          <a class="case-visit" href="https://influence-gen.vercel.app/">Visit InfluenceGen</a>
+        </div>
+        <div>
+          <div class="block">
+            <h4>Problem it solves</h4>
+            <p>Individuals and brands trying to grow on social platforms lack a consistent content strategy and spend disproportionate time deciding what to post. Generic AI writing tools produce posts, but nothing ties that output to a growth plan.</p>
+          </div>
+          <div class="block">
+            <h4>My role</h4>
+            <p>Owned discovery, product strategy, specs, AI design, and launch. Made the core calls on what the product generates and how it packages output into something a user can actually execute.</p>
+          </div>
+          <div class="block">
+            <h4>Key product decisions</h4>
+            <ul>
+              <li><b>A strategy layer above generation</b>, not one-off posts.</li>
+              <li><b>Platform-specific content patterns baked into prompts</b>, since what works on one channel fails on another.</li>
+              <li><b>Content packaged as an executable growth workflow</b> with sequence and cadence, not a wall of drafts.</li>
+              <li><b>Prompt orchestration tuned per channel</b> rather than one universal generator.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>How I used Claude Code / Cursor / AI</h4>
+            <p>Designed the AI content-strategy engine and the prompt system behind it. Leaned on Claude Code and Cursor to iterate quickly, and used prompt engineering to align generated content with platform-specific growth patterns drawn from running a 500K+ community myself.</p>
+          </div>
+          <div class="block">
+            <h4>Biggest challenge</h4>
+            <p>Turning "generate a post" into "execute a strategy." The hard part was making AI output feel coherent over weeks rather than clever once, which is what drove the decision to structure generation around a persistent strategy layer.</p>
+          </div>
+          <div class="block impact">
+            <h4>Key impact</h4>
+            <ul>
+              <li>Built from concept to production MVP with <b>1 paying B2B customer</b>.</li>
+              <li>Designed AI workflows that tie content output to a growth strategy.</li>
+              <li>Iterated positioning based on real user feedback after launch.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ 06 NABAVKONI ============ -->
+    <article class="case" id="nabavkoni">
+      <div class="case-num">Product 06</div>
+      <h2>Nabavkoni</h2>
+      <div class="case-tag">Digital procurement &amp; price-intelligence platform</div>
+      <div class="case-cols">
+        <div class="case-aside">
+          <div class="case-shot"><img src="img/nabavkoni.png" alt="Nabavkoni procurement platform"></div>
+          <div class="case-chips"><span class="chip">Marketplace</span><span class="chip">SaaS</span><span class="chip">Multi-role</span></div>
+          <div class="case-stack">Next.js · TypeScript · multi-role access · built with Claude Code &amp; Cursor</div>
+          <a class="case-visit" href="https://www.nabavkoni.rs/">Visit nabavkoni.rs</a>
+        </div>
+        <div>
+          <div class="block">
+            <h4>Problem it solves</h4>
+            <p>Procurement and purchasing run on email, spreadsheets, and phone calls, especially for organizations too small for heavyweight enterprise suites. Buyers can't see what things actually cost across suppliers, and nobody can track a decision after it's made.</p>
+          </div>
+          <div class="block">
+            <h4>My role</h4>
+            <p>Product owner from concept through launch: mapped the procurement workflow, defined the platform's core flows, wrote the specs, and worked with engineering to ship a usable purchasing product into a real market.</p>
+          </div>
+          <div class="block">
+            <h4>Key product decisions</h4>
+            <ul>
+              <li><b>A structured procurement flow</b> replacing email-driven back-and-forth.</li>
+              <li><b>Buyer and supplier as first-class roles</b>, each with their own workflow rather than one shared screen.</li>
+              <li><b>Price intelligence as the hook</b>: 44,000+ products tracked across 8 retail chains so the value is visible before anyone changes process.</li>
+              <li><b>Fewer steps without losing structure</b>, keeping the audit trail buyers rely on.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>How I used Claude Code / Cursor / AI</h4>
+            <p>Used AI-assisted development with Claude Code and Cursor to build out the platform's flows and internal tooling, which kept delivery fast and let me spend product attention on the procurement UX rather than implementation.</p>
+          </div>
+          <div class="block">
+            <h4>Biggest challenge</h4>
+            <p>Streamlining a genuinely messy, multi-party workflow into something simple enough that people abandon email for it. The challenge was cutting procurement steps without losing the structure buyers and suppliers depend on.</p>
+          </div>
+          <div class="block impact">
+            <h4>Key impact</h4>
+            <ul>
+              <li>Built from concept to a launched product serving a real market.</li>
+              <li><b>44,000+ products across 8 retail chains</b> made comparable in one place.</li>
+              <li>Streamlined a multi-party procurement workflow into a structured platform.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk product.</h2>
+    <p>Happy to walk through the product decisions, AI architecture, customer problems, and lessons learned behind any of these. Live demo on request.</p>
+    <div class="f-links">
+      <a href="mailto:jankovicmarko0509@gmail.com">jankovicmarko0509@gmail.com</a>
+      <a href="https://linkedin.com/in/markojankovicc">linkedin.com/in/markojankovicc</a>
+      <a href="https://studio.3dmsolutions.com">studio.3dmsolutions.com</a>
+    </div>
+    <div class="f-note">Marko Janković · Senior Product Manager · Belgrade, Serbia (Europe) · Remote</div>
+  </div>
+</footer>
+
+</body>
+</html>
